@@ -63,17 +63,29 @@ nav .btn{min-height:44px;padding:0 20px;font-size:16px}
 <style>
 .stage{background:linear-gradient(var(--lime) 0 90px,#fff 90px);padding-inline:max(5vw,20px)}
 .shot{position:relative;margin:0;border-radius:14px;overflow:hidden;background:var(--pine);aspect-ratio:2.1}
-.shot img{width:100%;height:100%;object-fit:cover}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}.shot img.on{opacity:1}
+.bar{position:absolute;inset:auto 0 0;display:flex;align-items:flex-end;gap:12px;padding:56px 16px 14px 20px;background:linear-gradient(#0000,#0b1a12b8);color:#fff}
+.bar p{margin-right:auto;font:600 18px/1.3 Outfit,sans-serif}.bar small{display:block;font:400 15px/1.3 Figtree,sans-serif}
+.bar button{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer}.bar button:hover{background:var(--lime)}
+.bar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.shot :focus-visible{outline-color:#fff}
+.dots{position:absolute;inset:14px 20px auto;display:flex;gap:6px}.dots i{flex:0 1 44px;height:4px;border-radius:2px;background:#fff8;box-shadow:0 0 3px #0006}.dots i.on{background:#fff}
 .about{display:grid;grid-template-columns:auto 1fr;gap:4px 40px;align-items:baseline;padding:22px 0 18px;min-height:104px}
 .about h2{font-size:clamp(28px,3vw,38px)}.about p{color:var(--soft);max-width:75ch}
 .strip{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 14px;margin:0 -4px;scroll-snap-type:x proximity;scrollbar-width:thin}
 .strip button{flex:0 0 148px;scroll-snap-align:start;padding:0;border:0;background:none;text-align:left;font:600 14px/1.25 Figtree,sans-serif;color:var(--soft);cursor:pointer}
 .strip img{width:148px;height:83px;object-fit:cover;border-radius:8px;margin-bottom:7px;border:3px solid transparent}
 .strip button[aria-pressed=true]{color:var(--ink)}.strip button[aria-pressed=true] img{border-color:var(--ink)}
-@media(max-width:700px){.shot{aspect-ratio:1.35;border-radius:10px}.about{grid-template-columns:1fr;min-height:150px;align-content:start}.strip button{flex-basis:122px}.strip img{width:122px;height:69px}}
+@media(max-width:700px){.shot{aspect-ratio:1.35;border-radius:10px}.bar{padding:44px 10px 10px 14px;gap:8px}.bar p{font-size:16px}.about{grid-template-columns:1fr;min-height:150px;align-content:start}.strip button{flex-basis:122px}.strip img{width:122px;height:69px}}
 </style>
 <section class="stage" id="courses" aria-label="Courses"><div class="in">
-  <figure class="shot"><img id="pic" src="img/course-aerie.jpg" alt="A green on a floating island beside a waterfall" width="1600" height="900"></figure>
+  <div class="shot" id="shot" role="group" aria-label="Pictures of the course">
+    <img class="on" src="img/course-aerie.jpg" alt="The Aerie, hole 8, Under the Mountain" width="1600" height="900"><img alt="" width="1600" height="900">
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="bar"><p id="cap"><small>Hole 8</small>Under the Mountain</p>
+      <button type="button" id="prev" aria-label="Previous picture"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" id="play" aria-label="Pause the pictures"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+      <button type="button" id="next" aria-label="Next picture"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
   <div class="about" aria-live="polite"><h2 id="cname">The Aerie</h2><p id="ctext">A great tableland that tore loose, rose into the sky and broke apart on the way. Play under a hanging mountain, then finish on top of it.</p></div>
   <div class="strip" id="strip" role="group" aria-label="Choose a course to see"></div>
 </div></section>
@@ -169,7 +181,7 @@ table{width:100%;border-collapse:collapse;margin-top:18px}td,th{text-align:left;
   <div class="head"><h2>Get Figment Golf</h2></div>
   <div class="two">
     <div><h3>In your browser</h3><p>Nothing to install. You can also add it to your home screen, where it runs full screen.</p><a class="btn" href="https://figmentgolf.app/">Play in your browser</a></div>
-    <div><h3>On Windows</h3><p>Finds your R10 by itself after the first time, works with no internet once you&#8217;ve signed in, and keeps itself up to date.</p><a class="btn" href="https://github.com/rhysfreitas/VibeGolf/releases/latest">Download for Windows</a></div>
+    <div><h3>On Windows</h3><p>Finds your R10 by itself after the first time, works with no internet once you&#8217;ve signed in, and keeps itself up to date.</p><a class="btn" href="https://github.com/rhysfreitas/VibeGolf/releases/download/app-v1.1.0/FigmentGolf-Setup-1.1.0.exe">Download for Windows</a></div>
   </div>
   <p class="soon">iPhone and Android apps are planned.</p>
 </div></section>
@@ -200,22 +212,38 @@ footer p{color:#b9c6bd;font-size:15px;flex:1 1 320px}footer a{display:inline-blo
 </div></footer>
 
 <script>{
+// id, name, words, then its pictures as [hole, name]: the first is img/course-<id>.jpg, the rest img/course-<id>-<hole>.jpg
 const C=[
-['aerie','The Aerie','A great tableland that tore loose, rose into the sky and broke apart on the way. Play under a hanging mountain, then finish on top of it.','A green on a floating island beside a waterfall'],
-['emberfell','Emberfell','A volcano whose lava lake drained out through its side. Play along the roof of a lava tube and across rafts of old crust.','A green on basalt columns above glowing lava'],
-['moonfall','Moonfall','A mountain valley at night, where pieces of a broken moon came down centuries ago. One drive goes through a hole in a standing ring.','A fairway leading to a ring of moon rock at night'],
-['karst','Emerald Bay','A limestone tableland, rotted full of caves and drowned by the sea. One fairway makes a full circle round a blue hole.','A fairway beside turquoise water and limestone stacks'],
-['colossus','Colossus Rest','A valley where a giant walking machine stopped for good. Play inside its footprint, then between its feet.','A huge machine standing over a green valley'],
-['canyon','Red Mesa','One river canyon on three levels. Play through a window in the rock, under a great arch and across the gorge.','A fairway beside a river in a red canyon'],
-['glacier','Rimeholm Glacier','Down a glacier to the bay it breaks into. There\u2019s an iceberg green you can skate the ball onto.','A green on the ice near a broken sailing ship at sunset'],
-['hollowmere','Hollowmere','A river that sank through the rock, level by level. Tee off in daylight and play down into the caves.','A green in a sunlit cavern beside water'],
-['cloudfold','Skyfold','One bed of stone, folded like a ribbon above the clouds. Play down rice terraces, under an arch and up to a monastery.','A green under folded rock in front of a monastery'],
-['fallenking','Eldergrove','The biggest tree in the forest fell across a valley. Play along its back, through its ribs and off its limbs.','A green in a river gorge under a giant fallen tree'],
-['halcyon','Halcyon Ring','A garden inside a ring-shaped space station, with a chasm of stars running down the middle.','Lawns and glass inside a space station'],
-['lostvalley','The Lost Valley','A cracked tableland with a waterfall walking backwards through it. The dinosaurs are only scenery.','A green in front of a wide waterfall'],
-['sunken','The Reclaim','A city undermined by its own buried river. Rooftops are in play, and so is a skyscraper that fell across the gorge.','A tee on an overgrown ruin in front of a broken bridge'],
-['buriedkingdom','The Buried Kingdom','A kingdom one great dune is marching over. Play down a hall of columns and between the Sphinx\u2019s paws.','A green between the paws of a sphinx'],
-['reach','Wrecker\u2019s Reach','Windy links on a spit of dunes, behind a reef that has been taking ships for centuries.','A wrecked wooden ship beside a links fairway']];
+['aerie','The Aerie','A great tableland that tore loose, rose into the sky and broke apart on the way. Play under a hanging mountain, then finish on top of it.',
+ [[8,"Under the Mountain"],[4,"The Needle"],[7,"The Broken Steps"],[5,"The Ramp"],[2,"The Shards"]]],
+['emberfell','Emberfell','A volcano whose lava lake drained out through its side. Play along the roof of a lava tube and across rafts of old crust.',
+ [[9,"The Tongs"],[4,"The Crucible"],[8,"The Forge"],[3,"The Rift"],[1,"Landfall"]]],
+['moonfall','Moonfall','A mountain valley at night, where pieces of a broken moon came down centuries ago. One drive goes through a hole in a standing ring.',
+ [[5,"The Eye"],[2,"The Cradle"],[4,"The Lean-To"],[1,"First Light"],[9,"The Great Shell"]]],
+['karst','Emerald Bay','A limestone tableland, rotted full of caves and drowned by the sea. One fairway makes a full circle round a blue hole.',
+ [[4,"The Keyhole"],[1,"The Nail"],[3,"The Serpent"],[8,"The Hidden Beach"],[5,"The Blue Hole"]]],
+['colossus','Colossus Rest','A valley where a giant walking machine stopped for good. Play inside its footprint, then between its feet.',
+ [[1,"The Drag"],[3,"Under the Machine"],[4,"The Terraces"],[8,"The Pipeline"],[2,"The Footprint"]]],
+['canyon','Red Mesa','One river canyon on three levels. Play through a window in the rock, under a great arch and across the gorge.',
+ [[7,"The Great Arch"],[4,"The Window"],[3,"The Dead River"],[5,"The Cut Bank"],[1,"Rimrock"]]],
+['glacier','Rimeholm Glacier','Down a glacier to the bay it breaks into. There\u2019s an iceberg green you can skate the ball onto.',
+ [[9,"The Wreck"],[8,"The Iceberg"],[2,"The Nunatak"],[6,"Inside the Crevasse"],[1,"The Ribbon"]]],
+['hollowmere','Hollowmere','A river that sank through the rock, level by level. Tee off in daylight and play down into the caves.',
+ [[7,"Through the Roof"],[2,"The Geode"],[5,"The Stair"],[4,"The Garden"],[8,"Black Lake"]]],
+['cloudfold','Skyfold','One bed of stone, folded like a ribbon above the clouds. Play down rice terraces, under an arch and up to a monastery.',
+ [[7,"The Vault"],[9,"The Raked Court"],[4,"The Lip"],[5,"The Wafer"],[2,"The Mirrors"]]],
+['fallenking','Eldergrove','The biggest tree in the forest fell across a valley. Play along its back, through its ribs and off its limbs.',
+ [[6,"The Breakout"],[4,"The Stump"],[3,"The Ribs"],[1,"The Crater"],[7,"The Stilts"]]],
+['halcyon','Halcyon Ring','A garden inside a ring-shaped space station, with a chasm of stars running down the middle.',
+ [[6,"The Cradle"],[3,"The Glasshouse"],[1,"The Keys"],[4,"The Gate"],[5,"The Checkerboard"]]],
+['lostvalley','The Lost Valley','A cracked tableland with a waterfall walking backwards through it. The dinosaurs are only scenery.',
+ [[9,"The Great Falls"],[8,"The Slot"],[2,"The Tar Seams"],[5,"The Prow"],[3,"The Fallen Slab"]]],
+['sunken','The Reclaim','A city undermined by its own buried river. Rooftops are in play, and so is a skyscraper that fell across the gorge.',
+ [[7,"The Gap"],[1,"The Avenue"],[9,"The Old Ground"],[6,"Rooftops"],[3,"The Station"]]],
+['buriedkingdom','The Buried Kingdom','A kingdom one great dune is marching over. Play down a hall of columns and between the Sphinx\u2019s paws.',
+ [[7,"Between the Paws"],[1,"The Hall"],[9,"The Cleft"],[4,"The Knife Edge"],[3,"The Builders\u2019 Ramp"]]],
+['reach','Wrecker\u2019s Reach','Windy links on a spit of dunes, behind a reef that has been taking ships for centuries.',
+ [[8,"The Stopgap"],[3,"The Fleet"],[9,"The Harbour"],[6,"The Slide"],[7,"The Graveyard"]]]];
 const G=[
 ['island-hopper','Island Hopper','Hop from one floating island to the next. Three lives, and it\u2019s a long way down.'],
 ['zombies','Golf Zombies','Hold off the horde with golf balls that explode.'],
@@ -232,10 +260,30 @@ const G=[
 ['wedge-ladder','Wedge Ladder','Climb a ladder of landing zones with your wedges.']];
 const $=i=>document.getElementById(i),strip=$('strip');
 strip.innerHTML=C.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}"><img src="img/course-${c[0]}-s.jpg" alt="" width="320" height="180">${c[1]}</button>`).join('');
+// the big picture: a course's pictures in turn, 5 s each; it waits while off screen, and starts paused if the visitor prefers less motion
+let cur=C[0],k=0,want=0,seen=true,timer,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const shot=$('shot'),file=(c,i)=>`img/course-${c[0]}${i?'-'+c[3][i][0]:''}.jpg`,
+ dots=()=>{$('dots').innerHTML=cur[3].map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')},
+ tick=()=>{clearTimeout(timer);new Image().src=file(cur,(k+1)%cur[3].length);if(playing&&seen&&!document.hidden)timer=setTimeout(()=>show(cur,k+1),5000)},
+ icon=()=>{$('play').innerHTML=`<svg viewBox="0 0 24 24"><path d="${playing?'M8 5v14M16 5v14':'M8 5l11 7-11 7z'}"/></svg>`;$('play').setAttribute('aria-label',playing?'Pause the pictures':'Play the pictures')};
+async function show(c,i){
+ i=(i+c[3].length)%c[3].length;clearTimeout(timer);
+ const me=++want,[on,off]=shot.querySelector('img').classList.contains('on')?shot.querySelectorAll('img'):[...shot.querySelectorAll('img')].reverse();
+ off.src=file(c,i);try{await off.decode()}catch(e){}
+ if(me!==want)return;
+ const [n,name]=c[3][i];cur=c;k=i;off.alt=`${c[1]}, hole ${n}, ${name}`;on.alt='';off.classList.add('on');on.classList.remove('on');
+ $('cap').innerHTML=`<small>Hole ${n}</small>${name}`;dots();tick()}
 strip.onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=C[b.dataset.i];
  for(const x of strip.children)x.setAttribute('aria-pressed',x===b);
- $('pic').src=`img/course-${c[0]}.jpg`;$('pic').alt=c[3];$('cname').textContent=c[1];$('ctext').textContent=c[2];
+ $('cname').textContent=c[1];$('ctext').textContent=c[2];show(c,0);
  b.scrollIntoView({block:'nearest',inline:'nearest'})};
+$('prev').onclick=()=>show(cur,k-1);$('next').onclick=()=>show(cur,k+1);
+$('play').onclick=()=>{playing=!playing;icon();tick()};
+let x0=null;shot.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+shot.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)show(cur,k+(d<0?1:-1))});
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;tick()}).observe(shot);
+document.addEventListener('visibilitychange',tick);
+dots();icon();
 $('grid').innerHTML=G.map(g=>`<div class="g"><img src="img/${g[0]}.jpg" alt="${g[1]}" width="800" height="450" loading="lazy"><p>${g[2]}</p></div>`).join('');
 }</script>
 </body></html>
