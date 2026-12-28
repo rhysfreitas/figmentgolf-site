@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Figment Golf</title>
+<meta name="claude:search" content="Website for Figment Golf, a golf simulator for the Garmin Approach R10. Visitors browse the 15 courses and 13 mini games, see what they need to play, and open the browser version or download the Windows app. Lime green and white with large pictures from the game. Also: landing page, product site, game website.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A golf simulator for the Garmin Approach R10, with 15 courses that couldn't exist, 13 mini games and a full practice ground. Play in your browser or on Windows.">
+<meta property="og:title" content="Figment Golf">
+<meta property="og:description" content="Real swings on courses that couldn't exist. A golf simulator for the Garmin Approach R10.">
+<meta property="og:image" content="https://figmentgolf.com/img/course-aerie.jpg">
+<link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Outfit:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light;--lime:#a4db3c;--ink:#14231a;--soft:#46554b;--line:#d5ddd3;--pine:#17382a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-weight:800;font-size:clamp(38px,5.6vw,68px);letter-spacing:-.02em}
+h2{font-weight:800;font-size:clamp(30px,3.8vw,46px);letter-spacing:-.015em}
+h3{font-weight:600;font-size:21px;line-height:1.2}
+p{margin:0;max-width:62ch}img{display:block;max-width:100%;height:auto}a{color:inherit}
+.band{padding:clamp(52px,7vw,96px) max(5vw,20px)}.in{max-width:1240px;margin:auto}
+.head{display:grid;gap:12px;margin-bottom:clamp(24px,3vw,40px)}.head p{font-size:19px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:26px;font:600 17px Outfit,sans-serif;text-decoration:none;background:var(--ink);color:#fff;border:2px solid var(--ink)}
+.btn.alt{background:transparent;color:var(--ink)}.btn:hover{background:var(--pine);color:#fff}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--lime)}
+.top .in{padding:0 max(5vw,20px);max-width:calc(1240px + 10vw)}
+nav{display:flex;align-items:center;gap:28px;padding:16px 0}
+.logo{display:flex;align-items:center;gap:8px;margin-right:auto;font:800 25px Outfit,sans-serif;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.logo img{width:50px;height:50px}.logo span{transform:skewX(-11.5deg)}
+nav a:not(.logo):not(.btn){font-weight:600;text-decoration:none;padding:10px 0}nav a:not(.logo):not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
+nav .btn{min-height:44px;padding:0 20px;font-size:16px}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:24px 56px;align-items:end;padding:clamp(20px,3.4vw,48px) 0 clamp(26px,3vw,40px)}
+.hero p{font-size:19px}.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+@media(max-width:860px){nav a:not(.logo):not(.btn){display:none}.hero{grid-template-columns:1fr}.hero{padding-top:14px}}
+@media(max-width:480px){.cta .btn{width:100%}.logo{font-size:22px}.logo img{width:44px;height:44px}}
+</style>
+<header class="top" id="top"><div class="in">
+<nav aria-label="Main">
+  <a class="logo" href="#top"><img src="mark-ink.svg" alt="" width="50" height="50"><span>Figment Golf</span></a>
+  <a href="#courses">Courses</a><a href="#games">Mini games</a><a href="#practice">Practice</a><a href="#setup">What you need</a>
+  <a class="btn" href="https://figmentgolf.app/">Play</a>
+</nav>
+<div class="hero">
+  <h1>Real swings on courses that couldn&#8217;t exist</h1>
+  <div>
+    <p>Figment Golf is a golf simulator for the Garmin Approach R10. Hit real balls at home and watch them fly over floating islands, lava lakes and broken moons.</p>
+    <div class="cta"><a class="btn" href="https://figmentgolf.app/">Play in your browser</a><a class="btn alt" href="#download">Download for Windows</a></div>
+  </div>
+</div>
+</div></header>
+
+<style>
+.stage{background:linear-gradient(var(--lime) 0 90px,#fff 90px);padding-inline:max(5vw,20px)}
+.shot{position:relative;margin:0;border-radius:14px;overflow:hidden;background:var(--pine);aspect-ratio:2.1}
+.shot img{width:100%;height:100%;object-fit:cover}
+.about{display:grid;grid-template-columns:auto 1fr;gap:4px 40px;align-items:baseline;padding:22px 0 18px;min-height:104px}
+.about h2{font-size:clamp(28px,3vw,38px)}.about p{color:var(--soft);max-width:75ch}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 14px;margin:0 -4px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.strip button{flex:0 0 148px;scroll-snap-align:start;padding:0;border:0;background:none;text-align:left;font:600 14px/1.25 Figtree,sans-serif;color:var(--soft);cursor:pointer}
+.strip img{width:148px;height:83px;object-fit:cover;border-radius:8px;margin-bottom:7px;border:3px solid transparent}
+.strip button[aria-pressed=true]{color:var(--ink)}.strip button[aria-pressed=true] img{border-color:var(--ink)}
+@media(max-width:700px){.shot{aspect-ratio:1.35;border-radius:10px}.about{grid-template-columns:1fr;min-height:150px;align-content:start}.strip button{flex-basis:122px}.strip img{width:122px;height:69px}}
+</style>
+<section class="stage" id="courses" aria-label="Courses"><div class="in">
+  <figure class="shot"><img id="pic" src="img/course-aerie.jpg" alt="A green on a floating island beside a waterfall" width="1600" height="900"></figure>
+  <div class="about" aria-live="polite"><h2 id="cname">The Aerie</h2><p id="ctext">A great tableland that tore loose, rose into the sky and broke apart on the way. Play under a hanging mountain, then finish on top of it.</p></div>
+  <div class="strip" id="strip" role="group" aria-label="Choose a course to see"></div>
+</div></section>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 48px}
+.facts h3{margin-bottom:6px}.facts p{color:var(--soft)}
+@media(max-width:800px){.facts{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="in">
+  <div class="head"><h2>Strange places, proper golf</h2><p>Fifteen nine-hole courses. Every course picture here is from the game itself.</p></div>
+  <div class="facts">
+    <div><h3>It plays your shot</h3><p>The game takes your speed, launch and spin from the R10 and flies the ball through wind, altitude and slope.</p></div>
+    <div><h3>Tees that suit you</h3><p>Each course has four sets of tees. The game suggests one from how far you drive it.</p></div>
+    <div><h3>You choose the day</h3><p>Set the time of day, wind, weather and temperature, or play each course in the conditions it was drawn for.</p></div>
+  </div>
+</div></section>
+
+<style>
+.games{background:var(--pine);color:#fff}.games .head p{color:#c9d8cd}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 18px}
+.g img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}.g p{font-size:15.5px;line-height:1.4;color:#d7e3da;margin-top:9px}
+.g:first-child{grid-column:span 2;grid-row:span 2}.g:first-child p{font-size:18px;color:#fff}
+.games :focus-visible{outline-color:#fff}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr);gap:20px 14px}.g:first-child{grid-row:auto}}
+</style>
+<section class="band games" id="games"><div class="in">
+  <div class="head"><h2>Thirteen mini games</h2><p>For the nights you don&#8217;t want to keep score, or want to keep score very seriously. Most have several scenes, and all have difficulty levels.</p></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.wide{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.wide>img{border-radius:14px;width:100%;aspect-ratio:4/3;object-fit:cover}
+dl{margin:24px 0 0}dt{font:600 20px Outfit,sans-serif}dd{margin:3px 0 18px;color:var(--soft);max-width:58ch}dd:last-child{margin-bottom:0}
+@media(max-width:860px){.wide{grid-template-columns:1fr}.wide>img{aspect-ratio:16/9}}
+</style>
+<section class="band" id="practice"><div class="in wide">
+  <img src="img/practice.jpg" alt="The Practice Ground at dusk, with target greens and a city skyline" width="1600" height="900" loading="lazy">
+  <div><h2>A practice ground that&#8217;s always open</h2>
+  <dl>
+    <dt>Range</dt><dd>Shot tracers, dispersion and club gapping, with slopes, lies and wind you can set.</dd>
+    <dt>Coaching</dt><dd>Reads your shots in fours, picks the one fault worth fixing and shows it on a 3D golfer. Or choose from nine skills to learn.</dd>
+    <dt>Short game</dt><dd>Chips and pitches onto a green that turns and reshapes between shots.</dd>
+    <dt>Putting</dt><dd>Drills on a green that changes shape, plus an 18-hole putting course.</dd>
+  </dl></div>
+</div></section>
+
+<style>.pals{background:#eaf5d3}.pals .facts p{color:#3c4c40}</style>
+<section class="band pals"><div class="in">
+  <div class="head"><h2>Better with other people</h2></div>
+  <div class="facts">
+    <div><h3>In the same room</h3><p>Give everyone their own profile, with their own clubs, distances and difficulty. Visitors can hit as a guest.</p></div>
+    <div><h3>From two houses</h3><p>Open a room, invite a friend and play a course together, each on your own simulator. Their ball flies on your screen.</p></div>
+    <div><h3>On the leaderboard</h3><p>Compare your best rounds and mini game scores with friends. Only finished rounds with real swings count.</p></div>
+  </div>
+</div></section>
+
+<style>
+.setup{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(32px,6vw,88px)}
+ol{margin:18px 0 0;padding:0;list-style:none;counter-reset:s}
+ol li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:14px 0;border-top:1px solid var(--line)}
+ol li::before{content:counter(s);font:800 26px/1.1 Outfit,sans-serif}
+table{width:100%;border-collapse:collapse;margin-top:18px}td,th{text-align:left;padding:14px 12px 14px 0;border-top:1px solid var(--line);vertical-align:top}th{font-weight:600;width:44%}
+.note{margin-top:16px;color:var(--soft);font-size:16px}
+@media(max-width:860px){.setup{grid-template-columns:1fr}}
+</style>
+<section class="band" id="setup"><div class="in">
+  <div class="head"><h2>What you need</h2><p>A Garmin Approach R10, somewhere safe to hit, and a screen: phone, tablet, computer or projector.</p></div>
+  <div class="setup">
+    <div><h3>Getting started</h3><ol>
+      <li><span>Open the game and sign in with your email. It sends you a 6-digit code, so there&#8217;s no password.</span></li>
+      <li><span>Turn on the R10 and close the Garmin Golf app. The R10 talks to one device at a time.</span></li>
+      <li><span>Tap R10, then Connect R10. When the dot turns green, hit a ball.</span></li>
+    </ol></div>
+    <div><h3>Where the R10 connects</h3><table>
+      <tr><th scope="row">Windows PC</th><td>Windows app, Chrome or Edge</td></tr>
+      <tr><th scope="row">Mac</th><td>Chrome or Edge</td></tr>
+      <tr><th scope="row">Android</th><td>Chrome or Edge</td></tr>
+      <tr><th scope="row">iPhone or iPad</th><td>Bluefy, a free browser from the App Store. Safari can&#8217;t use Bluetooth.</td></tr>
+    </table></div>
+  </div>
+</div></section>
+
+<style>
+.get{background:var(--lime)}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.two>div{background:#fff;border-radius:14px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.two h3{font-size:26px}.two .btn{margin-top:auto}.two p{color:var(--soft);margin-bottom:10px}
+.get .soon{margin-top:22px;font-weight:600}
+@media(max-width:760px){.two{grid-template-columns:1fr}.two .btn{width:100%}}
+</style>
+<section class="band get" id="download"><div class="in">
+  <div class="head"><h2>Get Figment Golf</h2></div>
+  <div class="two">
+    <div><h3>In your browser</h3><p>Nothing to install. You can also add it to your home screen, where it runs full screen.</p><a class="btn" href="https://figmentgolf.app/">Play in your browser</a></div>
+    <div><h3>On Windows</h3><p>Finds your R10 by itself after the first time, works with no internet once you&#8217;ve signed in, and keeps itself up to date.</p><a class="btn" href="https://github.com/rhysfreitas/VibeGolf/releases/latest">Download for Windows</a></div>
+  </div>
+  <p class="soon">iPhone and Android apps are planned.</p>
+</div></section>
+
+<style>
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{font:600 19px Outfit,sans-serif;padding:18px 40px 18px 0;cursor:pointer;list-style:none;position:relative}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:28px;font-weight:600}details[open] summary::after{content:"\2212"}
+details p{padding:0 40px 20px 0;color:var(--soft)}
+.qa{display:grid;grid-template-columns:1fr 2fr;gap:24px 56px}@media(max-width:860px){.qa{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#fff;padding:40px max(5vw,20px)}footer .in{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center}
+footer p{color:#b9c6bd;font-size:15px;flex:1 1 320px}footer a{display:inline-block;padding:10px 0}footer .logo a{padding:0}footer :focus-visible{outline-color:#fff}
+</style>
+<section class="band" id="questions"><div class="in qa">
+  <h2>Questions</h2>
+  <div>
+    <details><summary>Does it work with other launch monitors?</summary><p>Not yet. Figment Golf is built around the Garmin Approach R10.</p></details>
+    <details><summary>Can I look around without an R10?</summary><p>Yes. Turn on test mode in Settings and the game will hit simulated shots for you.</p></details>
+    <details><summary>Can I use a projector?</summary><p>Yes. Turn on Projector screen in Settings, then enter the distance from your ball to the screen and the width of the picture. The view then lines up with where you&#8217;re standing.</p></details>
+    <details><summary>Windows says it protected my PC. Is that normal?</summary><p>Yes, for now. The installer isn&#8217;t signed yet, so Windows shows a warning the first time. Choose More info, then Run anyway.</p></details>
+    <details><summary>Will my R10 stay connected between screens?</summary><p>In the Windows app, yes. In a browser, choose Keep my R10 connected on the home screen.</p></details>
+  </div>
+</div></section>
+<footer><div class="in">
+  <a class="logo" href="#top" style="margin:0"><img src="mark-lime.svg" alt="" width="50" height="50"><span>Figment Golf</span></a>
+  <p>Figment Golf isn&#8217;t affiliated with or endorsed by Garmin.</p>
+  <a href="https://figmentgolf.app/">Play</a><a href="https://figmentgolf.app/credits.html">Credits</a>
+</div></footer>
+
+<script>{
+const C=[
+['aerie','The Aerie','A great tableland that tore loose, rose into the sky and broke apart on the way. Play under a hanging mountain, then finish on top of it.','A green on a floating island beside a waterfall'],
+['emberfell','Emberfell','A volcano whose lava lake drained out through its side. Play along the roof of a lava tube and across rafts of old crust.','A green on basalt columns above glowing lava'],
+['moonfall','Moonfall','A mountain valley at night, where pieces of a broken moon came down centuries ago. One drive goes through a hole in a standing ring.','A fairway leading to a ring of moon rock at night'],
+['karst','Emerald Bay','A limestone tableland, rotted full of caves and drowned by the sea. One fairway makes a full circle round a blue hole.','A fairway beside turquoise water and limestone stacks'],
+['colossus','Colossus Rest','A valley where a giant walking machine stopped for good. Play inside its footprint, then between its feet.','A huge machine standing over a green valley'],
+['canyon','Red Mesa','One river canyon on three levels. Play through a window in the rock, under a great arch and across the gorge.','A fairway beside a river in a red canyon'],
+['glacier','Rimeholm Glacier','Down a glacier to the bay it breaks into. There\u2019s an iceberg green you can skate the ball onto.','A green on the ice near a broken sailing ship at sunset'],
+['hollowmere','Hollowmere','A river that sank through the rock, level by level. Tee off in daylight and play down into the caves.','A green in a sunlit cavern beside water'],
+['cloudfold','Skyfold','One bed of stone, folded like a ribbon above the clouds. Play down rice terraces, under an arch and up to a monastery.','A green under folded rock in front of a monastery'],
+['fallenking','Eldergrove','The biggest tree in the forest fell across a valley. Play along its back, through its ribs and off its limbs.','A green in a river gorge under a giant fallen tree'],
+['halcyon','Halcyon Ring','A garden inside a ring-shaped space station, with a chasm of stars running down the middle.','Lawns and glass inside a space station'],
+['lostvalley','The Lost Valley','A cracked tableland with a waterfall walking backwards through it. The dinosaurs are only scenery.','A green in front of a wide waterfall'],
+['sunken','The Reclaim','A city undermined by its own buried river. Rooftops are in play, and so is a skyscraper that fell across the gorge.','A tee on an overgrown ruin in front of a broken bridge'],
+['buriedkingdom','The Buried Kingdom','A kingdom one great dune is marching over. Play down a hall of columns and between the Sphinx\u2019s paws.','A green between the paws of a sphinx'],
+['reach','Wrecker\u2019s Reach','Windy links on a spit of dunes, behind a reef that has been taking ships for centuries.','A wrecked wooden ship beside a links fairway']];
+const G=[
+['island-hopper','Island Hopper','Hop from one floating island to the next. Three lives, and it\u2019s a long way down.'],
+['zombies','Golf Zombies','Hold off the horde with golf balls that explode.'],
+['cannon-duel','Cannon Duel','Knock down their fort before they knock down yours.'],
+['shape-it','Shape It','Bend draws and fades through a line of rings.'],
+['horse','Golf HORSE','Call your shot, then make your friends match it.'],
+['golf-bowling','Golf Bowling','Ten frames with giant pins.'],
+['carnival-derby','Photo Finish','Hit your targets to win a race to 12.'],
+['tumble-tower','Tumble Tower','Bring down whatever\u2019s standing.'],
+['spot-claim','Spot Claim','Claim squares, steal squares, get three in a row.'],
+['trouble-shooters','Trouble Shooters','Stop the leaks, fires and gophers before they spread.'],
+['on-a-roll','On a Roll','Work together to shove a giant snowball along.'],
+['shooting-gallery','Shooting Gallery','Forty-eight targets in a backwoods camp.'],
+['wedge-ladder','Wedge Ladder','Climb a ladder of landing zones with your wedges.']];
+const $=i=>document.getElementById(i),strip=$('strip');
+strip.innerHTML=C.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}"><img src="img/course-${c[0]}-s.jpg" alt="" width="320" height="180">${c[1]}</button>`).join('');
+strip.onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=C[b.dataset.i];
+ for(const x of strip.children)x.setAttribute('aria-pressed',x===b);
+ $('pic').src=`img/course-${c[0]}.jpg`;$('pic').alt=c[3];$('cname').textContent=c[1];$('ctext').textContent=c[2];
+ b.scrollIntoView({block:'nearest',inline:'nearest'})};
+$('grid').innerHTML=G.map(g=>`<div class="g"><img src="img/${g[0]}.jpg" alt="${g[1]}" width="800" height="450" loading="lazy"><p>${g[2]}</p></div>`).join('');
+}</script>
+</body></html>

@@ -1,1 +1,9 @@
-# figmentgolf-site
+# Figment Golf website
+
+The website for [Figment Golf](https://figmentgolf.com), a golf simulator for the Garmin Approach R10. It's one page of plain HTML (`index.html`) with no build step, served by GitHub Pages.
+
+The game itself is in [rhysfreitas/VibeGolf](https://github.com/rhysfreitas/VibeGolf) and plays at figmentgolf.app.
+
+- `img/course-*.jpg` and `img/practice.jpg`: the game's own menu backgrounds (`assets/bg/`). The `-s` files are small copies for the course picker.
+- The other pictures in `img/`: the mini game tiles (`assets/thumb-*.jpg`).
+- The courses and mini games are listed in the script at the bottom of `index.html`.
